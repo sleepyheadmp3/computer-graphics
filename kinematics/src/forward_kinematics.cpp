@@ -26,7 +26,7 @@ void forward_kinematics(
     // undo map from canonical to rest
     // rotate by relative rotation
     // map back to rest
-    curr *= skeleton[i].rest_T * euler_angles_to_transform(skeleton[i].xzx) *
+    curr = curr * skeleton[i].rest_T * euler_angles_to_transform(skeleton[i].xzx) *
       skeleton[i].rest_T.inverse();
 
     return curr;
