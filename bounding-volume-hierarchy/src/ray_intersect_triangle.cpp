@@ -23,7 +23,7 @@ bool ray_intersect_triangle(
 
   double d = -n.dot(A);
   t = -(n.dot(ray.origin) + d) / ndirection;
-    
+  
   // if triangle is within bounds
   if (t < min_t || t > max_t)
     return false;

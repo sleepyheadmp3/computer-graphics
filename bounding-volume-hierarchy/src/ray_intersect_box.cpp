@@ -27,6 +27,7 @@ bool ray_intersect_box(
       std::swap(t_xmin, t_xmax);
     }
   }
+  
   // check if origin lies inside box when direction is 0
   else if (ray.origin(0) < box.min_corner(0) || ray.origin(0) > box.max_corner(0)) {
     return false;
