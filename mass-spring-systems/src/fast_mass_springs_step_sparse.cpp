@@ -17,12 +17,20 @@ void fast_mass_springs_step_sparse(
   const Eigen::MatrixXd & Ucur,
   Eigen::MatrixXd & Unext)
 {
-  //////////////////////////////////////////////////////////////////////////////
-  // Replace with your code
-  for(int iter = 0;iter < 50;iter++)
+  double w = 1e10;
+  Eigen::MatrixXd d = Eigen::MatrixXd::Zero(E.rows(), 3);
+  Eigen::MatrixXd y = 1.0 / (delta_t * delta_t) * M * (2 * Ucur - Uprev) + fext + w * C.transpose() *(C * V);
+
+  Unext = Ucur;
+  for (int iter = 0; iter < 50; iter++)
   {
-    const Eigen::MatrixXd l = Ucur;
+    // local step
+    for (int i = 0; i < E.rows(); i++) {
+      d.row(i) = (Unext.row(E(i, 0)) - Unext.row(E(i, 1))).normalized() * r[i];
+    }
+    
+    // global step
+    const Eigen::MatrixXd l = k * A.transpose() * d + y;
     Unext = prefactorization.solve(l);
   }
-  //////////////////////////////////////////////////////////////////////////////
 }
