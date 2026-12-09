@@ -19,7 +19,7 @@ void fast_mass_springs_step_sparse(
 {
   double w = 1e10;
   Eigen::MatrixXd d = Eigen::MatrixXd::Zero(E.rows(), 3);
-  Eigen::MatrixXd y = 1.0 / (delta_t * delta_t) * M * (2 * Ucur - Uprev) + fext + w * C.transpose() *(C * V);
+  Eigen::MatrixXd y = 1.0 / (delta_t * delta_t) * M * (2 * Ucur - Uprev) + fext + w * C.transpose() * (C * V);
 
   Unext = Ucur;
   for (int iter = 0; iter < 50; iter++)
